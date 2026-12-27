@@ -1,0 +1,16 @@
+{
+  "_comment": "Scotiabank — estado de cuenta de tarjeta de crédito en PDF (American Express, AAdvantage, Visa).",
+  "id": "scotiabank-credit-pdf",
+  "name": "Scotiabank — Tarjeta de Crédito PDF",
+  "banco": "scotiabank",
+  "tarjeta_cuenta": null,
+  "moneda": "DOP",
+  "fileTypes": ["pdf"],
+  "priority": 10,
+  "parser": {
+    "engine": "scotiabank-pdf"
+  },
+  "detect": {
+    "_note": "FORMATO: PDF de texto que se lee en modo layout. Encabezado 'Estado de cuenta de:' con el nombre del titular y la marca de la tarjeta. Cada línea de transacción trae, en columnas fijas y sangradas: últimos 4 dígitos de la tarjeta, fecha de transacción, fecha de posteo, descripción del comercio y monto. Incluye 'Fecha de Corte' en formato DD-MM-YYYY y los totales de cierre contra los que el parser cuadra la suma de transacciones."
+  }
+}

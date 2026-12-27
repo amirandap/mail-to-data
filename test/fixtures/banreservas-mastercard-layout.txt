@@ -1,0 +1,30 @@
+# SINTÉTICO — ningún dato de cliente.
+#
+# Forma de `pdftotext -layout` de un estado MASTERCARD BLACK de Banreservas:
+# titular 1234 + adicional 5678 en el mismo estado, cargos propios de la tarjeta
+# SIN fecha de transacción (sólo la de proceso), bloque US$ con compra en euros,
+# y corte de enero con consumos de diciembre (año anterior).
+                                                                                                    Estado de Cuenta MASTERCARD BLACK
+                                                                                         Número de Tarjeta                          ****-****-****1234
+                                                                                         Límite de Credito
+ SEÑOR (A)
+ EMPRESA SINTETICA SRL                                                                                             RD$                        500,000.00
+ AV. SINTETICA                                                                                                     US$                            5,000.00
+                                                                                          Fecha de Corte                                      30 ENE 2027
+
+                      Fecha
+ Tarjeta    Transacción     Proceso                                      Transacciones                                          Débitos          Créditos
+
+                                       **** Saldo inicial     20270               RD$                                           100,000.00
+   1234     28/Dic         29/dic.     COMERCIO UNO         SANTO DOMINGO DOM                                                     1,000.00              0.00
+   5678     05/Ene         06/ene.     COMERCIO DOS         SANTO DOMINGO DOM                                                       500.50              0.00
+   1234     10/Ene         10/ene.     PAGO RECIBIDO VIA LBTR                                                                          0.00      2,000.00
+   1234                    30/ene.     PRORRATEO CARGO RENOVACION                                                                  9,000.00              0.00
+   1234                    30/ene.     COMISION POR SOBREGIRO                                                                        800.00              0.00
+                                       **** Totales en   20270                  RD$                                          11,300.50          2,000.00
+
+                                       **** Saldo inicial     20270               US$                                              1,000.00
+   5678     02/Ene         03/ene.     TIENDA EN EUROPA     MADRID       ESP Euro                                                   120.00              0.00
+                                       **** Totales en   20270                  US$                                             120.00              0.00
+
+TCR-013-A     RNC-777777777            banreservas.com                           Más información a través de nuestro Centro de Contacto: 809-960-2121.

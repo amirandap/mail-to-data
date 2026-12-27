@@ -1,0 +1,18 @@
+{
+  "_comment": "Banreservas - Tarjeta de Crédito PDF — VISA y MASTERCARD (mismo diseño). DOBLE SALDO: la misma tarjeta trae un bloque RD$ y un bloque US$ en el mismo estado. Detectado por 'Estado de Cuenta VISA|MASTERCARD' + 'banreservas.com'. Cada fila ya trae Débito/Crédito con signo propio — no depende de posición de columna. Número de tarjeta y moneda se extraen del contenido, nunca hardcodeados.",
+  "id": "banreservas-tc-pdf",
+  "name": "Banreservas — Tarjeta de Crédito (VISA Empresarial / MASTERCARD Black) PDF",
+  "banco": "banreservas",
+  "tarjeta_cuenta": null,
+  "moneda": null,
+  "fileTypes": [
+    "pdf"
+  ],
+  "priority": 20,
+  "parser": {
+    "engine": "banreservas-tc-pdf"
+  },
+  "detect": {
+    "_note": "JS regex: /Estado de Cuenta\\s+(?:VISA|MASTERCARD)\\b/i && /banreservas\\.com/i"
+  }
+}

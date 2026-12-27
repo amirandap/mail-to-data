@@ -1,0 +1,16 @@
+# SINTÉTICO — ningún dato de cliente.
+# Banco Popular Dominicano — export "Cuenta 177" / ahorro.
+# Escrito a mano desde el formato que documenta parsers/banks/popular-csv.js.
+#
+# La fila del 02/01/2026 lleva el monto ILEGIBLE a propósito: es el caso que
+# rompía el signo de TODAS las filas posteriores (ver test/parsers/popular-csv.test.js).
+# El balance sí es legible en esa fila, así que la cadena de deltas sigue intacta.
+Banco Popular Dominicano
+Cuenta: 00000177
+Moneda: DOP
+
+Fecha Posteo,Descripcion,Monto,Balance,Referencia,Destino,Beneficiario
+01/01/2026,DEPOSITO EN EFECTIVO,1000.00,11000.00,R00000001,,
+02/01/2026,PAGO PROVEEDOR ACME,ILEGIBLE,9000.00,R00000002,,
+03/01/2026,PAGO PROVEEDOR ZETA,500.00,8500.00,R00000003,,
+04/01/2026,PAGO PROVEEDOR OMEGA,250.00,8250.00,R00000004,,

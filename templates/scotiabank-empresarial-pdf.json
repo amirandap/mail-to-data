@@ -1,0 +1,16 @@
+{
+  "_comment": "Scotiabank - Cuenta EMPRESARIAL PDF ('CUENTA ALTO RENDIMIENTO EMPRESARIAL' DOP/USD, 'CUENTA DE AHORRO PEQUEÑA EMPRESA' EUR) — a different product/layout than scotiabank-ahorro-pdf.json (personal Scotiamax). Detected by the product name + 'Transacciones(retiros y depósitos)'. Account number and currency are extracted per-file from the PDF content (scotiabank-empresarial-pdf.js), never hardcoded here.",
+  "id": "scotiabank-empresarial-pdf",
+  "name": "Scotiabank — Cuenta Empresarial PDF",
+  "banco": "scotiabank",
+  "tarjeta_cuenta": null,
+  "moneda": null,
+  "fileTypes": ["pdf"],
+  "priority": 20,
+  "parser": {
+    "engine": "scotiabank-empresarial-pdf"
+  },
+  "detect": {
+    "_note": "JS regex: /CUENTA (ALTO RENDIMIENTO EMPRESARIAL|DE AHORRO PEQUE[ÑN]A EMPRESA)/i && /Transacciones\\(retiros y dep[oó]sitos\\)/i — checked independently of scotiabank-ahorro-pdf, whose marker text ('AHORRO SCOTIAMAX') never overlaps with this one"
+  }
+}

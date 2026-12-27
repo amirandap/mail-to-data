@@ -1,0 +1,16 @@
+{
+  "_comment": "Scotiabank - Tarjeta VISA EMPRESARIAL PDF (enviada desde caribe.scotiabank.com). DOBLE SALDO: bloques 'Detalle Transacciones en Pesos (DOP)' y 'Detalle Transacciones en Dólares (USD)' en el mismo PDF. Distinto de scotiabank-credit-pdf.json (tarjetas personales AMEX/AAdvantage) y de scotiabank-empresarial-pdf.json (cuenta de ahorro, no tarjeta). Número de tarjeta y moneda se extraen del contenido, nunca hardcodeados.",
+  "id": "scotiabank-tc-empresarial-pdf",
+  "name": "Scotiabank — Tarjeta VISA Empresarial PDF",
+  "banco": "scotiabank",
+  "tarjeta_cuenta": null,
+  "moneda": null,
+  "fileTypes": ["pdf"],
+  "priority": 20,
+  "parser": {
+    "engine": "scotiabank-tc-empresarial-pdf"
+  },
+  "detect": {
+    "_note": "JS regex: /Detalle Transacciones en (Pesos|D[oó]lares)/i && /VISA EMPRESARIAL/i && /scotiabank\\.com/i"
+  }
+}

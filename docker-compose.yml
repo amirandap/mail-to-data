@@ -1,0 +1,63 @@
+services:
+  parsing-api:
+    build: .
+    ports:
+      - "127.0.0.1:3002:3002"
+    environment:
+      BIND_ADDR: 0.0.0.0
+      API_KEY: ${API_KEY:?Set API_KEY before starting the parsing API}
+      RECEIPT_MERCHANTS: ${RECEIPT_MERCHANTS:-}
+      # Optional: URL of your own OCR worker. Empty = OCR fallback off.
+      OCR_WORKER_URL: ${OCR_WORKER_URL:-}
+      TRUST_PROXY: ${TRUST_PROXY:-}
+      CORS_ALLOWED_ORIGIN: ${CORS_ALLOWED_ORIGIN:-}
+      PDF_PWD: ${PDF_PWD:-}
+      PDF_PASSWORDS: ${PDF_PASSWORDS:-}
+      PDF_STATEMENT_HOLDER_NAME: ${PDF_STATEMENT_HOLDER_NAME:-}
+      ADMIN_API_KEY: ${ADMIN_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_OAUTH_TOKEN: ${ANTHROPIC_OAUTH_TOKEN:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      PO_ALLOWED_MODELS: ${PO_ALLOWED_MODELS:-}
+      PO_COMPANY_NAME: ${PO_COMPANY_NAME:-}
+      PO_COMPANY_RNC: ${PO_COMPANY_RNC:-}
+      PO_SYSTEM_PROMPT_FILE: ${PO_SYSTEM_PROMPT_FILE:-}
+      REGISTRY_DB_HOST: mariadb
+      REGISTRY_DB_PORT: "3306"
+      REGISTRY_DB_USER: file_parsing
+      REGISTRY_DB_PASSWORD: ${REGISTRY_DB_PASSWORD:?Set REGISTRY_DB_PASSWORD before starting the parsing API}
+      REGISTRY_DB_NAME: file_parsing_registry
+    depends_on:
+      registry-migrate:
+        condition: service_completed_successfully
+
+  registry-migrate:
+    build: .
+    command: npm run registry:migrate
+    environment:
+      REGISTRY_DB_HOST: mariadb
+      REGISTRY_DB_PORT: "3306"
+      REGISTRY_DB_USER: file_parsing
+      REGISTRY_DB_PASSWORD: ${REGISTRY_DB_PASSWORD:?Set REGISTRY_DB_PASSWORD before starting the parsing API}
+      REGISTRY_DB_NAME: file_parsing_registry
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+  mariadb:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: file_parsing_registry
+      MARIADB_USER: file_parsing
+      MARIADB_PASSWORD: ${REGISTRY_DB_PASSWORD:?Set REGISTRY_DB_PASSWORD before starting MariaDB}
+      MARIADB_ROOT_PASSWORD: ${REGISTRY_DB_ROOT_PASSWORD:?Set REGISTRY_DB_ROOT_PASSWORD before starting MariaDB}
+    volumes:
+      - registry-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  registry-data:

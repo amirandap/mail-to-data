@@ -1,0 +1,44 @@
+# SINTÉTICO — ningún dato de cliente.
+                                                                                                                        BANCO PROMERICA
+                                                                                                   Estado de Cuenta Al: 30 de Septiembre del 2026
+
+
+
+                                               CUENTA CORRIENTE CORPORATIVA PESOS RD$
+
+
+    TITULAR                                                                                           RESUMEN DE LA CUENTA NO. 12345678901
+    EMPRESA SINTETICA SRL                          0000001                                               DO00PRHR00000000012345678901
+    CALLE FICTICIA, NO. 1, CIUDAD
+    PAIS                                                                                        BALANCE MES ANTERIOR 08/08/2026                              5,000.00
+                                                                                                 + Total Depósitos (1)                                       2,500.00
+                                                                                                 + Total Otros Créditos (1)                                  10,000.00
+                                                                                                 - Total Cheques (0)                                               0.00
+
+    Su oficial de cuenta es                                                                  - Total Retiros (1)                                             800.00
+                                                                                             - Total Otros Débitos (1)                                       300.00
+    OFICIAL FICTICIO
+    (809)000-0000 / oficial (correo ficticio)                                                         BALANCE FINAL                                              16,400.00
+
+
+    AVISOS IMPORTANTES
+
+
+
+TRANSACCIONES DEL CORTE
+Fecha Número de
+Trans. documento Descripción                                                                                         Débito            Crédito            Balance
+
+
+02/09 1001         DEPOSITO EN EFECTIVO                                                                                                    2,500.00              7,500.00
+10/09 15178808     CR LBTR: CC TRANSFERENCIA NACIONAL, ORIGINADA POR EL                                                                   10,000.00             17,500.00
+                   CLIEN|000000000|EMPRESA S
+15/09 2002         RETIRO CAJERO                                                                                    800.00                                 16,700.00
+30/09 0            MANEJO DE LA CUENTA                                                                              300.00                                 16,400.00
+                                                          - FIN TRANSACCIONES DEL CORTE -
+
+
+
+
+                                           Banco Promerica - RNC 0-00-00000-0 - WWW.PROMERICA.COM.DO                                                       Página
+          Para mayor información llame a nuestro Centro de Interacción con el Cliente al (809) 000-0000                                                    1 de   1

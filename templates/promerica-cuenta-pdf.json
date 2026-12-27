@@ -1,0 +1,18 @@
+{
+  "_comment": "Banco Promerica - estado de cuenta (corriente / ahorro) PDF. Detected by 'BANCO PROMERICA' + 'Estado de Cuenta Al:' + 'TRANSACCIONES DEL CORTE'. Currency comes from the product title in the document; account number from 'RESUMEN DE LA CUENTA NO.' - never hardcoded here.",
+  "id": "promerica-cuenta-pdf",
+  "name": "Promerica — Estado de Cuenta PDF",
+  "banco": "promerica",
+  "tarjeta_cuenta": null,
+  "moneda": null,
+  "fileTypes": [
+    "pdf"
+  ],
+  "priority": 20,
+  "parser": {
+    "engine": "promerica-cuenta-pdf"
+  },
+  "detect": {
+    "_note": "JS regex: /BANCO PROMERICA/i && /Estado de Cuenta Al:/i && /TRANSACCIONES DEL CORTE/i"
+  }
+}

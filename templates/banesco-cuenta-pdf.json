@@ -1,0 +1,18 @@
+{
+  "_comment": "Banesco - estado de cuenta (ahorros / corriente) PDF. Detected by 'Banesco' + 'Estado de Cuenta Ahorros|Corriente' + 'Resumen de tu cuenta'. Currency from 'Moneda:' in the general info; account number from 'N° de cuenta' - never hardcoded here.",
+  "id": "banesco-cuenta-pdf",
+  "name": "Banesco — Estado de Cuenta PDF",
+  "banco": "banesco",
+  "tarjeta_cuenta": null,
+  "moneda": null,
+  "fileTypes": [
+    "pdf"
+  ],
+  "priority": 20,
+  "parser": {
+    "engine": "banesco-cuenta-pdf"
+  },
+  "detect": {
+    "_note": "JS regex: /Banesco/i && /Estado de Cuenta\\s+(Ahorros|Corriente)/i && /Resumen de tu cuenta/i"
+  }
+}

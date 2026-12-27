@@ -1,0 +1,16 @@
+node_modules/
+data/
+*.sqlite
+*.sqlite-backup
+.env
+
+# SQLite audit DB (contains real parsed bank statements) + its WAL sidecars.
+# These land next to the DB and must never be committed.
+*.db
+*.db-wal
+*.db-shm
+
+.DS_Store
+
+# CodeGraph index — local only (committing the .db corrupts it on checkout/branch switch)
+.codegraph/

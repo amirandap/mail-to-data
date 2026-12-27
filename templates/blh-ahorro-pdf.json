@@ -1,0 +1,16 @@
+{
+  "_comment": "Banco López de Haro (BLH) - Cuenta de Ahorro Empresarial PDF. Detected by 'BANCO LOPEZ DE HARO' + 'ESTADO DE CUENTA'. Covers both DOP ('CUENTA AHORRO EMPRESARIAL') and USD ('CTA AHORRO EMPRESAS US$') — currency comes from the 'Moneda' field in the document, never hardcoded here. Account number is extracted per-file from the PDF content (blh-ahorro-pdf.js), never hardcoded.",
+  "id": "blh-ahorro-pdf",
+  "name": "BLH — Cuenta de Ahorro Empresarial PDF",
+  "banco": "blh",
+  "tarjeta_cuenta": null,
+  "moneda": null,
+  "fileTypes": ["pdf"],
+  "priority": 20,
+  "parser": {
+    "engine": "blh-ahorro-pdf"
+  },
+  "detect": {
+    "_note": "JS regex: /BANCO L[OÓ]PEZ DE HARO/i && /ESTADO DE CUENTA/i"
+  }
+}

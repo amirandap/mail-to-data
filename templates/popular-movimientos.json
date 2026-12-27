@@ -1,0 +1,17 @@
+{
+  "_comment": "Banco Popular Dominicano — export 'MovimientosDeCuenta' del portal. Cubre tarjetas de crédito y cuentas. Es el formato genérico de portal bancario: mismas columnas que el export homónimo de Banreservas (ver banreservas-movimientos.json).",
+  "id": "popular-movimientos",
+  "name": "Popular — MovimientosDeCuenta CSV",
+  "banco": "popular",
+  "tarjeta_cuenta": null,
+  "moneda": "DOP",
+  "fileTypes": ["csv"],
+  "priority": 9,
+  "parser": {
+    "engine": "popular-csv",
+    "variant": "movimientos"
+  },
+  "detect": {
+    "_note": "FORMATO: CSV separado por comas, normalmente UTF-16 LE con BOM. Bloque de cabecera con 'Titular,Número de cuenta,...' y, debajo, la tabla de transacciones con columnas Fecha, Descripción, Débito, Crédito, Balance. El contenido NO menciona en ningún sitio qué banco lo emitió: la identidad del banco no se puede deducir del archivo."
+  }
+}

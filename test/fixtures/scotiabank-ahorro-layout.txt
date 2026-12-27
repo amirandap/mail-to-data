@@ -1,0 +1,26 @@
+# SINTÉTICO — ningún dato de cliente.
+# Salida de `pdftotext -layout` de un estado de CUENTA DE AHORRO SCOTIAMAX,
+# escrita a mano desde el formato que documenta parsers/banks/scotiabank-ahorro-pdf.js.
+# No hay PDF: el parser recibe el texto en modo layout, así que el fixture ES el texto.
+#
+# REGLA DE ANONIMIZACIÓN (ver test/README.md): las columnas se sostienen sobre
+# corridas de espacios. Cualquier sustitución debe conservar la MISMA LONGITUD.
+#
+# El período cruza el fin de año a propósito ("26DIC25 a 25ENE26"): la fecha
+# 28DIC no lleva año impreso y tiene que resolverse a 2025, no a 2026.
+                                      SCOTIABANK, S.A.
+  CU     Su CUENTA DE AHORRO SCOTIAMAX
+  ENT    Periodo de Estado: 26DIC25 a 25ENE26
+  AH     Número de cuenta: 123456789
+  OR
+  A
+         Transacciones(retiros y depósitos)
+         Fecha de la      Descripción                                    Cantidad
+         transacción
+         26DIC   Balance Inicial                                    RD$ 10,000.00 +
+         28DIC   CR TRANSF. DE AAAAAAAA BBBBBB                      RD$ 12,500.00 +      SC
+         03ENE   COMPRA EN COMERCIO CCCCCCCCC                       RD$  1,180.00 -
+OTI      PAGO PROVEEDOR DDDDDD S A
+         05ENE                                                      RD$  2,340.50 -
+         Balance Final                                              RD$ 18,979.50
+         Telescotia 809-000-0000

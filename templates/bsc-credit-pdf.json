@@ -1,0 +1,5 @@
+{
+  "id": "bsc-credit-pdf", "name": "Banco Santa Cruz - Tarjeta de credito PDF",
+  "banco": "santacruz", "fileTypes": ["pdf"], "priority": 20,
+  "parser": { "engine": "bsc-credit-pdf" }
+}

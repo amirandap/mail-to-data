@@ -1,0 +1,33 @@
+# SINTÉTICO — ningún dato de cliente.
+#
+# Salida de `pdftotext -layout` sobre un estado de tarjeta VISA EMPRESARIAL
+# de Scotiabank (caribe.scotiabank.com) — bloques "Detalle Transacciones en
+# Pesos (DOP)" y "Detalle Transacciones en Dólares (USD)" en el mismo PDF.
+# Reproduce el punto suelto al final de cada campo, tal como lo imprime el
+# banco. Tarjeta sintética "1234".
+
+                                                         Estado de cuenta de:                                                                                                        Fecha de Corte: 27-08-2026
+                                                         EMPRESA SINTETICA SRL                                                                                          Fecha límite de pago: 17-09-2026
+                                                         Visa
+                                                         VISA EMPRESARIAL
+                                                         No. de Tarjeta:
+                                                         ************1234
+
+                                                         Detalle Transacciones en Pesos (DOP)                                                                                                     Tasa de Interés Anual DOP: 60%
+                                                                NO. TARJETA                FECHA DE           FECHA DE                                     DETALLE DE
+                                                                                                                                                                                                             DEBITOS Y CREDITOS
+                                                                 CREDITO                    TRANS.             POSTEO                                    TRANSACCIONES
+
+                                                                    0004.                18/08/2026.         18/08/2026         CARGO COBERTURA DE SEGURO                                                                       550.00.
+                                                                    1234.                19/08/2026.         20/08/2026         COMERCIO SINTETICO, SANTO DOMINGO                                                               100.00.
+
+                                                         Balance al Corte                                                     650.00
+
+                                                         Detalle Transacciones en Dólares (USD)                                                                                                    Tasa de Interés Anual USD: 60%
+                                                                NO. TARJETA                FECHA DE           FECHA DE                                     DETALLE DE
+                                                                                                                                                                                                             DEBITOS Y CREDITOS
+                                                                 CREDITO                    TRANS.             POSTEO                                    TRANSACCIONES
+
+                                                                    1234.                20/08/2026.         21/08/2026         PROVEEDOR EXTRANJERO SINTETICO                                                                   25.00.
+
+                                                         Balance al Corte                                                              25.00

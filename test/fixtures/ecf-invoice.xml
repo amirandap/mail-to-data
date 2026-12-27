@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- # SINTÉTICO — ningún dato de cliente.
+     e-CF (DGII) escrito a mano desde el esquema que documenta parsers/ecf-xml.js.
+     El RNC, el eNCF y la razón social son inventados.
+     Deliberado en este fixture:
+       · el root lleva xmlns  → detect() debe aceptar documentos con namespace
+       · MontoTotal usa la coma de miles "1,180.00" → parseFloat daría 1
+       · la razón social lleva entidades numéricas y &amp;
+       · la primera línea tiene CantidadItem 0 (línea anulada), que NO es 1 -->
+<ECF xmlns="https://ecf.dgii.gov.do/estandares" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Encabezado>
+    <IdDoc>
+      <TipoeCF>31</TipoeCF>
+      <eNCF>E310000000001</eNCF>
+    </IdDoc>
+    <Emisor>
+      <RNCEmisor>101000001</RNCEmisor>
+      <RazonSocialEmisor>FERRETER&#205;A GONZ&#193;LEZ &amp; HIJOS</RazonSocialEmisor>
+      <FechaEmision>26-04-2026</FechaEmision>
+    </Emisor>
+    <Totales>
+      <MontoGravadoTotal>1,000.00</MontoGravadoTotal>
+      <TotalITBIS>180.00</TotalITBIS>
+      <MontoTotal>1,180.00</MontoTotal>
+    </Totales>
+  </Encabezado>
+  <DetallesItems>
+    <Item>
+      <NumeroLinea>1</NumeroLinea>
+      <NombreItem>Tornillo de 1/4 (linea anulada)</NombreItem>
+      <CantidadItem>0</CantidadItem>
+      <PrecioUnitarioItem>100.00</PrecioUnitarioItem>
+    </Item>
+    <Item>
+      <NumeroLinea>2</NumeroLinea>
+      <NombreItem>Tuerca hexagonal</NombreItem>
+      <CantidadItem>10</CantidadItem>
+      <PrecioUnitarioItem>100.00</PrecioUnitarioItem>
+    </Item>
+  </DetallesItems>
+</ECF>

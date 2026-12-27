@@ -1,0 +1,34 @@
+{
+  "name": "mail-to-data",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Modular file parsing service for bank statements, invoices, receipts, purchase orders, and utility bills.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "NODE_ENV=test node --test",
+    "test:watch": "node --test --watch",
+    "test:cov": "node --test --experimental-test-coverage",
+    "check": "find . -path ./node_modules -prune -o -path ./.git -prune -o -name '*.js' -print | xargs -r -n1 node --check",
+    "registry:migrate": "node registry/migrate.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.11.1",
+    "cors": "^2.8.5",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.3.1",
+    "helmet": "^8.1.0",
+    "jpeg-js": "^0.4.4",
+    "jsqr": "^1.4.0",
+    "multer": "^2.1.1",
+    "mysql2": "^3.24.4",
+    "pngjs": "^7.0.0",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "AGPL-3.0-only"
+}

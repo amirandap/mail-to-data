@@ -1,0 +1,49 @@
+# SINTÉTICO — ningún dato de cliente.
+#
+# Salida de `pdftotext -layout` sobre un estado de cuenta EMPRESARIAL de
+# Scotiabank ("CUENTA ALTO RENDIMIENTO EMPRESARIAL USD" — distinto layout del
+# Scotiamax personal). Reproduce: el marcador de detección, el bloque
+# CRÉDITO/DÉBITO, montos con signo +/- pegado, el watermark vertical como
+# fragmento corto al INICIO de línea seguido de 2+ espacios, y un dígito
+# suelto al final de línea (el número de cuenta deletreado verticalmente en
+# el margen derecho). Cuenta sintética "123456789" (mismo patrón que ya usan
+# scotiabank-ahorro-layout.txt y blh-ahorro-layout.txt).
+#
+# Además reproduce dos bugs reales encontrados en un estado real (35
+# transacciones esperadas, solo 27-31 extraídas antes del fix):
+#   - 20JUL: un monto grande ("1,000,000.00") que el layout envuelve en su
+#     propia línea, dejando "$ -" solo en la línea del ancla.
+#   - 21JUL: una descripción con la palabra "DEBITO" SIN tilde
+#     ("DEBITO SCOTIADIRECT") — el filtro que descarta el encabezado de
+#     columna "DÉBITO" (con tilde) la borraba entera por una alternancia
+#     [ÉE] demasiado permisiva.
+
+                Su CUENTA ALTO RENDIMIENTO EMPRESARIAL USD Resumen de la
+                                                                 cuenta
+      EMPRESA SINTETICA SRL
+
+                                                                                   Número de cuenta:             123456789
+                                                                                   Periodo de Estado:     30JUN26 a 31JUL26
+XX    123456789 - CUENTA ALTO RENDIMIENTO EMPRESARIAL USD - USD                                                                   3
+
+XX    Transacciones(retiros y depósitos) - 123456789                                                              8
+YY    Fecha de la   Descripción                                     Cantidad                              Balance 6
+      transacción
+ZZ                                                            CRÉDITO            DÉBITO                              1
+AA                  Balance Inicial                                                                      $ 900.00 5
+BB    05JUL         CR TRANSF. DE                            $ 8,500.00 +                              $ 9,400.00
+CC                  EMPRESA REMITENTE SINTETICA, S.R.L.                                                             9
+DD                  Deb Transf. Cta/Pago
+      10JUL                                                                    $ 1,180.00 -
+EE                  TRF A: 5555
+FF                  PAGO PROVEEDOR SINTETICO                                                                        2
+      15JUL                                                                      $ 25.00 -                  $ 8,195.00
+GG                  Posteo Trans Transf 12345 67890123
+      20JUL         PAGO PRESTAMO GRANDE                                                            $ -
+                                                                                             1,000,000.00
+JJ                  PAGO CAPITAL
+      21JUL         DEBITO SCOTIADIRECT                            $ 50.00 -
+KK                  2, EMPRESA SINTETICA SRL
+      31JUL         CR PAGO INTERESES GENERADOS                   $ 5.00 +                                   $ 8,200.00
+HH
+II                  Balance Final                                                                       $ 8,200.00

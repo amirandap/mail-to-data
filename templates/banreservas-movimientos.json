@@ -1,0 +1,18 @@
+{
+  "_comment": "Banreservas — cuenta de ahorro/corriente, export 'MovimientosDeCuenta' del portal. Formato idéntico al de popular-movimientos.json: es el mismo export genérico de portal bancario, columna por columna.",
+  "_acceso": "Este template SOLO se alcanza forzándolo: POST /pipeline?templateId=banreservas-movimientos. Por detección automática es inalcanzable, y eso no es un accidente que se pueda arreglar aquí: el archivo no contiene el nombre del banco por ninguna parte, así que no hay forma honesta de distinguirlo de un export de Popular por su contenido. Con dos templates de igual formato gana el de mayor 'priority', y este declara 8 frente al 9 de popular-movimientos. Quien sabe de qué cuenta o de qué correo vino el archivo (el llamador) es quien debe decidirlo, usando su propio registro de cuentas. Sin templateId forzado el archivo se parsea como popular-movimientos y el campo banco queda vacío en vez de rellenarse con un valor inventado.",
+  "id": "banreservas-movimientos",
+  "name": "Banreservas — MovimientosDeCuenta CSV",
+  "banco": "banreservas",
+  "tarjeta_cuenta": null,
+  "moneda": "DOP",
+  "fileTypes": ["csv"],
+  "priority": 8,
+  "parser": {
+    "engine": "popular-csv",
+    "variant": "movimientos"
+  },
+  "detect": {
+    "_note": "FORMATO: CSV separado por comas, normalmente UTF-16 LE con BOM. Bloque de cabecera con 'Titular,Número de cuenta,...' y, debajo, la tabla de transacciones con columnas Fecha, Descripción, Débito, Crédito, Balance. El contenido NO menciona en ningún sitio qué banco lo emitió."
+  }
+}

@@ -1,0 +1,43 @@
+# SINTÉTICO — ningún dato de cliente.
+                                                                                                  Tus Finanzas
+                                                                                Estado de Cuenta Ahorros
+                                                                                                                   Octubre 2026
+
+   Información general
+                                                                            N° de cuenta:                              1234567890
+       EMPRESA SINTETICA SRL
+                                                                            Estado:                                        ACTIVA
+   Cuenta regulatoria: DO00BANS00000000001234567890
+                                                                            Moneda:                                           EUR
+   Tipo de cuenta: Cuenta De Ahorros
+                                                                            Fecha de Corte:                         31/OCT/2026
+   Fecha de apertura: 09/OCT/2026
+
+
+    Resumen de tu cuenta
+
+                                                    RD$                                                                                  RD$
+Balance mes anterior:                               0.00             Débitos del mes:                                                   15.00
+Balance al corte:                                 985.01             Créditos del mes:                                               1,000.01
+Impuestos del mes:                                  0.00             Intereses acumulados al corte:                                      0.01
+Ley 288-04 Articulo 12
+
+                                                                         Rango de tasas de interés
+                                                                        Mayor a EUR1.01                                               0.05%
+
+
+         Detalle de tus transacciones
+                                                 EMPRESA SINTETICA SRL
+                                                         Moneda: EUR Euro
+
+      Fecha transacción       Descrip. de movimientos                     Débito               Crédito               Balance
+
+          28/10/2026          Empresa Sintetica, S.R.L.                                           EUR1,000.00          EUR1,000.00
+          31/10/2026          Intereses                                                         EUR0.01              EUR1,000.01
+          31/10/2026          Cargo X Saldo Menor Al Minim                 EUR15.00                                  EUR985.01
+
+    Total transacciones en US$ Dólar                                       EUR15.00              EUR1,000.01          EUR985.01
+
+
+  Banesco Banco Múltiple, S.A. / RNC: 0-00-000000 / Santo Domingo, Rep. Dom.
+                                                        www.banesco.com.do

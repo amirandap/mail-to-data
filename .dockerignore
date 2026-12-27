@@ -1,0 +1,40 @@
+# Keep secrets and real customer data out of the image.
+# The Dockerfile does `COPY . .`, so anything not listed here ships to whoever
+# can pull the image.
+
+# ── Secrets ───────────────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Real data: parsed bank statements of actual accounts ──────────────────────
+data
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-*
+
+# ── VCS history (contains every past version of the above) ────────────────────
+.git
+.gitignore
+.github
+
+# ── Build/dev artifacts ───────────────────────────────────────────────────────
+node_modules
+npm-debug.log*
+.npm
+.codegraph
+.vscode
+.idea
+.DS_Store
+coverage
+*.log
+
+# ── Not needed at runtime ─────────────────────────────────────────────────────
+test
+tests
+docs
+README.md
+Dockerfile
+.dockerignore

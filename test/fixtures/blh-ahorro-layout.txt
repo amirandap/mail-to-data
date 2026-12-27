@@ -1,0 +1,26 @@
+# SINTÉTICO — ningún dato de cliente.
+#
+# Salida de `pdftotext -layout` sobre un estado de cuenta de ahorro
+# empresarial de Banco López de Haro (BLH). Reproduce el layout real —
+# columnas Fecha/Transacción/Ref./Retiros/Depósitos/Saldo sostenidas por
+# corridas de espacios, y la línea de cierre de la tabla — con nombres,
+# cuenta y montos inventados. La cuenta usa el mismo patrón secuencial
+# "123456789" que ya usa scotiabank-ahorro-layout.txt.
+                                  BANCO LOPEZ DE HARO, S.A.                                      Página                      1-1
+
+                                     ESTADO DE CUENTA                                           Fecha de Corte            2026/06/30
+                                                                                                Fecha Hasta               2026/06/30
+                                 CUENTA AHORRO EMPRESARIAL
+ EMPRESA SINTETICA SRL                                                       C.Estándar      DO20BLDH00000000001234567890
+                                                                             Moneda          PESOS
+                                                                             Ejecutivo       PEREZ GOMEZ, JUAN
+
+
+ Fecha             Transacción                                   Ref.         Retiros             Depósitos             Saldo
+2026/06/01     BALANCE ANTERIOR                                                                                               5,002.55
+2026/06/05     DEPOSITO NOMINA                                                                                 8,500.00       13,502.55
+2026/06/10     PAGO PROVEEDOR SINTETICO                                                 1,180.00                             12,322.55
+2026/06/30     INTERESES CUENTA                                                                               2.50            12,325.05
+2026/06/30     INTERESES CUENTA    1% RETENCION DGII                                     0.03                                12,325.02
+
+                                 -- NO EXISTEN MAS MOVIMIENTOS DESPUES DE ESTA LINEA --

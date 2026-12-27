@@ -1,0 +1,16 @@
+{
+  "_comment": "Banco Popular Dominicano — estado de cuenta de tarjeta de crédito en PDF (MC Gold, MC JetBlue y demás productos Mastercard del banco).",
+  "id": "popular-credit-pdf",
+  "name": "Popular — Tarjeta de Crédito PDF",
+  "banco": "popular",
+  "tarjeta_cuenta": null,
+  "moneda": "DOP",
+  "fileTypes": ["pdf"],
+  "priority": 10,
+  "parser": {
+    "engine": "popular-pdf"
+  },
+  "detect": {
+    "_note": "FORMATO: PDF de texto (no escaneado) que se lee en modo layout. Lleva el rótulo 'ESTADO DE CUENTA' y el nombre del producto de tarjeta. Trae bloques separados de consumos en DOP y en USD, cada uno con su balance anterior y su balance del corte, y un pie con fecha de corte, fecha límite de pago y pago mínimo. Algunos vienen protegidos con contraseña."
+  }
+}

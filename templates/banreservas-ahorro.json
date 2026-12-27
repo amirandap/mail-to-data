@@ -1,0 +1,16 @@
+{
+  "_comment": "Banreservas — cuenta de ahorro/corriente, export 'MovimientosDeCuenta' en hoja de cálculo (XLS/XLSX). Mismo dato que la variante CSV, pero como libro de Excel.",
+  "id": "banreservas-ahorro",
+  "name": "Banreservas — Cuenta de Ahorro XLS",
+  "banco": "banreservas",
+  "tarjeta_cuenta": null,
+  "moneda": "DOP",
+  "fileTypes": ["xls", "xlsx"],
+  "priority": 10,
+  "parser": {
+    "engine": "banreservas-xls"
+  },
+  "detect": {
+    "_note": "FORMATO: libro de Excel de una sola hoja. Encima de la tabla hay un bloque de etiquetas con 'Número de cuenta'; la tabla de transacciones arranca en la fila cuya primera celda es 'Fecha'. Las fechas pueden venir como celda de fecha nativa de Excel o como texto DD/MM/YYYY. Al almacenarse, un .xlsx se registra con file_type 'xls' (ver file-types.js)."
+  }
+}

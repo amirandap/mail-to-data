@@ -1,0 +1,30 @@
+# SINTÉTICO — ningún dato de cliente.
+#
+# Salida de `pdftotext -layout` sobre un estado de tarjeta de crédito VISA
+# EMPRESARIAL de Banreservas — bloques RD$ y US$ en el mismo PDF (doble
+# saldo real). Cuenta/tarjeta sintética "1234" para no repetir dígitos de la
+# convención "123456789" que ya usan otros fixtures.
+                                                                                                    Estado de Cuenta VISA EMPRESARIAL
+                                                                                         Número de Tarjeta                          ****-****-****1234
+                                                                                         Límite de Credito
+ SEÑOR (A)
+ EMPRESA SINTETICA SRL                                                                                             RD$                        1,500,000.00
+ AV. SINTETICA                                                                                                     US$                            5,000.00
+                                                                                          Fecha de Corte                                      30 AGO 2026
+
+    *777777777777777777*                                                                                                       Fecha límite de pago
+                                                                                                                                  21 SEP 2026
+                      Fecha
+ Tarjeta    Transacción     Proceso                                      Transacciones                                          Débitos          Créditos
+
+                                       **** Saldo inicial     20260               RD$                                            10,000.00
+   1234     05/Ago         05/ago.     PAGO RECIBIDO VIA LBTR                                                                          0.00         22,222.00
+   1234     05/Ago         06/ago.     DGA             SANTO DOMINGO DO                                                           33,333.00              0.00
+                                       **** Totales en    20260                  RD$                                              33,333.00         22,222.00
+
+                                       **** Saldo inicial     20260               US$                                              4,444.00
+   1234     14/Ago         14/ago.     PAGO RECIBIDO VIA LBTR                                                                            0.00         5,555.00
+                                       **** Totales en   20260                   US$                                                     0.00         5,555.00
+
+TCR-013-A     RNC-777777777            banreservas.com                           Más información a través de nuestro Centro de Contacto: 809-960-2121.
+                                                                                                                                                  Page 1 of 2

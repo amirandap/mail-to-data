@@ -1,0 +1,294 @@
+name: CI
+
+# El servicio procesa documentos financieros, que son datos sensibles. Los tres
+# jobs cubren tres riesgos distintos:
+#   test           — regresión funcional (money, banks, parsers, rutas, migraciones)
+#   fixtures-guard — fuga de datos de cliente al historial de git
+#   docker         — deriva de las dependencias del SISTEMA (poppler/qpdf van sin pin)
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ───────────────────────────────────────────────────────────────────────────
+  test:
+    name: test (node ${{ matrix.node }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        # El Dockerfile fija node:20-slim; package.json declara ">=20".
+        # Se prueban los dos extremos de ese rango: lo que se despliega y lo que
+        # un desarrollador tiene instalado hoy.
+        node: ['20', '22']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Mismo conjunto que la etapa runtime del Dockerfile:
+      #   poppler-utils → pdftotext / pdftoppm
+      #   qpdf          → descifrado de PDFs protegidos
+      - name: Instalar dependencias del sistema (mismas que el Dockerfile)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils qpdf
+          pdftotext -v
+          qpdf --version
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      # `npm ci`, NUNCA `npm install`: `xlsx` se descarga de cdn.sheetjs.com,
+      # fuera del registry de npm, así que el hash de integridad del lockfile es
+      # lo ÚNICO que fija su contenido. `npm install` puede reescribir el lock.
+      - name: npm ci
+        run: npm ci
+
+      - name: Comprobación de sintaxis (todo el .js del repo)
+        run: npm run check
+
+      # `node --test` sin argumentos: auto-descubre. `node --test test/` falla en
+      # Node 22 con "Cannot find module".
+      - name: Pruebas
+        run: npm test
+        env:
+          # Ninguna prueba debe escribir en data/parsing.db dentro del repo.
+          PARSING_DATA_DIR: ':memory:'
+
+      - name: Cobertura
+        run: npm run test:cov
+        continue-on-error: true
+        env:
+          PARSING_DATA_DIR: ':memory:'
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # Job aparte, y no un paso del job `test`, a propósito: una vulnerabilidad de
+  # una dependencia transitiva no debe teñir de rojo la matriz entera y esconder
+  # si las pruebas pasan o no. Falla igual: bloquea el merge, pero dice por qué.
+  audit:
+    name: npm audit (producción)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci
+      # Sólo dependencias de producción: es lo que se despliega.
+      - run: npm audit --omit=dev --audit-level=high
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # Ningún PDF/CSV/XLS de cliente puede entrar a git, ni "temporalmente": el
+  # objeto queda en el historial para siempre. Este job es el control que hace
+  # seguro todo el plan de fixtures.
+  fixtures-guard:
+    name: fixtures-guard
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ningún documento rastreado fuera de test/fixtures/
+        run: |
+          set -euo pipefail
+          intrusos="$(git ls-files -- '*.pdf' '*.xls' '*.xlsx' '*.xlsm' '*.csv' \
+            | grep -v '^test/fixtures/' || true)"
+          if [ -n "$intrusos" ]; then
+            echo "::error::Documentos rastreados fuera de test/fixtures/:"
+            echo "$intrusos"
+            echo "Un estado de cuenta real commiteado queda en el historial para siempre."
+            exit 1
+          fi
+          echo "OK: ningún .pdf/.xls*/.csv fuera de test/fixtures/"
+
+      - name: Ningún binario dentro de test/fixtures/
+        run: |
+          set -euo pipefail
+          # Los fixtures son texto escrito a mano. Un binario (XLSX, PDF) ahí
+          # dentro no se puede revisar y es la vía más fácil de colar datos reales:
+          # los libros de Excel de las pruebas se GENERAN en un directorio temporal.
+          malos=""
+          for f in $(git ls-files -- 'test/fixtures/*'); do
+            if [ -n "$(file --mime-encoding -b "$f" | grep -v '^\(us-ascii\|utf-8\)$' || true)" ]; then
+              malos="$malos $f"
+            fi
+          done
+          if [ -n "$malos" ]; then
+            echo "::error::Fixtures binarios (no revisables):$malos"
+            exit 1
+          fi
+          echo "OK: todos los fixtures son texto"
+
+      - name: Cabecera SINTÉTICO en cada fixture
+        run: |
+          set -euo pipefail
+          faltan=""
+          for f in $(git ls-files -- 'test/fixtures/*'); do
+            if ! head -n 15 "$f" | grep -q 'SINTÉTICO'; then
+              faltan="$faltan $f"
+            fi
+          done
+          if [ -n "$faltan" ]; then
+            echo "::error::Fixtures sin la cabecera '# SINTÉTICO — ningún dato de cliente.':$faltan"
+            exit 1
+          fi
+          echo "OK: todos los fixtures se declaran sintéticos"
+
+      - name: Ni emails ni identificadores largos dentro de test/fixtures/
+        run: |
+          set -euo pipefail
+          fallo=0
+
+          # Direcciones de correo: un fixture de documento nunca necesita una.
+          # (Los correos de prueba viven en test/helpers/fixtures.js, como
+          #  objetos estructurados, y sólo usan dominios de banco.)
+          if git grep -nIE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' -- 'test/fixtures/*'; then
+            echo "::error::Direcciones de correo en test/fixtures/"
+            fallo=1
+          fi
+
+          # Corridas de 9+ dígitos: números de cuenta, RNC, cédulas, tarjetas.
+          #
+          # Varios parsers EXIGEN un identificador largo para reconocer el
+          # documento (scotiabank-ahorro-pdf busca `\d{9,}` tras "Número de
+          # cuenta:", un RNC de e-CF son 9 dígitos), así que no se puede
+          # prohibirlos sin más. La regla es: se permiten los patentemente
+          # sintéticos —todos los dígitos iguales, o secuenciales— y, aparte,
+          # una lista CORTA y explícita. Añadir un identificador largo a un
+          # fixture pasa a ser una decisión consciente, no un descuido.
+          cat > /tmp/ids-sinteticos.txt <<'IDS'
+          101000001
+          310000000001
+          00000000001234567890
+          00000000009876543210
+          00000000012345678901
+          IDS
+
+          sospechosos="$(git grep -hIoE '[0-9]{9,}' -- 'test/fixtures/*' \
+            | sort -u \
+            | grep -vxE '(0{9,}|1{9,}|2{9,}|3{9,}|4{9,}|5{9,}|6{9,}|7{9,}|8{9,}|9{9,})' \
+            | grep -vxE '(0?123456789[0-9]*|987654321[0-9]*)' \
+            | grep -vxF -f /tmp/ids-sinteticos.txt || true)"
+          if [ -n "$sospechosos" ]; then
+            echo "::error::Identificadores de 9+ dígitos no declarados en test/fixtures/ (¿cuenta/RNC/cédula real?):"
+            echo "$sospechosos"
+            echo "Si son sintéticos, decláralos en la lista /tmp/ids-sinteticos.txt de este job."
+            for id in $sospechosos; do git grep -nF "$id" -- 'test/fixtures/*' || true; done
+            fallo=1
+          fi
+
+          [ "$fallo" -eq 0 ] || exit 1
+          echo "OK: sin emails ni identificadores largos en los fixtures"
+
+      - name: La base de auditoría nunca se rastrea
+        run: |
+          set -euo pipefail
+          bases="$(git ls-files -- '*.db' '*.db-wal' '*.db-shm' '*.sqlite' 'data/*' || true)"
+          if [ -n "$bases" ]; then
+            echo "::error::La SQLite de auditoría (estados parseados reales) está rastreada:"
+            echo "$bases"
+            exit 1
+          fi
+          echo "OK: la base de auditoría no está en git"
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # `pdftotext` y `qpdf` se instalan SIN pin de versión: este job es lo único
+  # que detectaría un cambio de comportamiento de poppler en la imagen base.
+  docker:
+    name: docker build + healthcheck
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Construir la imagen
+        run: docker build -t mail-to-data:ci .
+
+      - name: Arrancar el contenedor
+        run: |
+          set -euo pipefail
+          docker network create eps-ci
+          docker run -d --name eps-registry --network eps-ci \
+            -e MARIADB_ROOT_PASSWORD=ci-only \
+            -e MARIADB_DATABASE=file_parsing_registry \
+            -e MARIADB_USER=file_parsing \
+            -e MARIADB_PASSWORD=ci-only mariadb:11.4
+          for i in $(seq 1 60); do
+            if docker exec eps-registry healthcheck.sh --connect --innodb_initialized; then break; fi
+            sleep 2
+          done
+          docker run --rm --network eps-ci \
+            -e REGISTRY_DB_HOST=eps-registry \
+            -e REGISTRY_DB_USER=file_parsing \
+            -e REGISTRY_DB_PASSWORD=ci-only \
+            mail-to-data:ci npm run registry:migrate
+          # BIND_ADDR + API_KEY juntos: server.js se niega a arrancar en una
+          # dirección no-loopback sin clave (fail closed), y es justo la
+          # combinación del despliegue real.
+          docker run -d --name eps-ci --network eps-ci \
+            -p 3002:3002 \
+            -e BIND_ADDR=0.0.0.0 \
+            -e API_KEY="$(openssl rand -hex 32)" \
+            -e REGISTRY_DB_HOST=eps-registry \
+            -e REGISTRY_DB_USER=file_parsing \
+            -e REGISTRY_DB_PASSWORD=ci-only \
+            mail-to-data:ci
+
+      - name: Esperar a /health
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3002/health > /tmp/health.json; then
+              echo "respondió al intento $i"
+              cat /tmp/health.json
+              # /health está fuera de la auth a propósito: el orquestador no
+              # tiene la clave.
+              grep -q '"status":"ok"' /tmp/health.json
+              grep -q '"service":"mail-to-data"' /tmp/health.json
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::/health no respondió en 60 s"
+          docker logs eps-ci
+          exit 1
+
+      - name: Las herramientas de PDF están en la imagen
+        run: |
+          set -euo pipefail
+          docker exec eps-ci pdftotext -v
+          docker exec eps-ci qpdf --version
+          # La zona horaria del negocio: sin ella una transacción de las 21:30
+          # AST se fecharía al día siguiente.
+          test "$(docker exec eps-ci sh -c 'echo $TZ')" = "America/Santo_Domingo"
+
+      - name: El proceso NO corre como root
+        run: |
+          set -euo pipefail
+          test "$(docker exec eps-ci id -un)" = "node"
+
+      - name: HEALTHCHECK declarado en la imagen
+        run: |
+          set -euo pipefail
+          docker inspect --format '{{json .Config.Healthcheck}}' mail-to-data:ci | grep -q CMD
+
+      - name: Logs del contenedor (siempre)
+        if: always()
+        run: docker logs eps-ci || true
+
+      - name: Limpieza
+        if: always()
+        run: |
+          docker rm -f -v eps-ci eps-registry || true
+          docker network rm eps-ci || true

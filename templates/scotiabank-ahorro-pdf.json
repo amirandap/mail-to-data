@@ -1,0 +1,16 @@
+{
+  "_comment": "Scotiabank — estado de cuenta de ahorro Scotiamax en PDF. El número de cuenta se extrae del contenido de cada archivo; nunca se fija aquí.",
+  "id": "scotiabank-ahorro-pdf",
+  "name": "Scotiabank — Cuenta de Ahorro PDF",
+  "banco": "scotiabank",
+  "tarjeta_cuenta": null,
+  "moneda": "DOP",
+  "fileTypes": ["pdf"],
+  "priority": 20,
+  "parser": {
+    "engine": "scotiabank-ahorro-pdf"
+  },
+  "detect": {
+    "_note": "FORMATO: PDF de texto que se lee en modo layout. Rotulado como cuenta de ahorro Scotiamax, con una sección de transacciones de retiros y depósitos. Las fechas usan abreviaturas de mes en español de tres letras en mayúsculas. Prioridad 20 —la más alta del directorio— porque este documento comparte marca con el estado de tarjeta de crédito de Scotiabank y debe evaluarse antes que él."
+  }
+}

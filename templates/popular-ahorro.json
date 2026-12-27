@@ -1,0 +1,17 @@
+{
+  "_comment": "Banco Popular Dominicano — cuenta de ahorro/corriente. Export CSV del portal, con un bloque de cabecera ('Cuenta: <número>', nombre del banco) encima de la tabla. El número de cuenta se extrae de ese bloque en cada archivo; nunca se fija aquí, porque el mismo formato lo usan todas las cuentas del banco.",
+  "id": "popular-ahorro",
+  "name": "Popular — Cuenta de Ahorro",
+  "banco": "popular",
+  "tarjeta_cuenta": null,
+  "moneda": "DOP",
+  "fileTypes": ["csv"],
+  "priority": 10,
+  "parser": {
+    "engine": "popular-csv",
+    "variant": "177"
+  },
+  "detect": {
+    "_note": "FORMATO: CSV separado por comas. La fila de cabecera de la tabla empieza con 'Fecha Posteo'; le siguen fecha (DD/MM/YYYY), descripción, monto (siempre positivo en el export, el signo se deduce del balance) y, en la variante larga, una columna 'Balance'. Encima de la tabla hay un bloque con 'Cuenta:' y el nombre del banco. Codificación: UTF-8 o UTF-16 LE según de dónde se descargue."
+  }
+}

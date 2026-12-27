@@ -1,0 +1,21 @@
+# SINTÉTICO — ningún dato de cliente.
+                                                                                                Tus Finanzas
+                                                                         Estado de Cuenta Corriente
+                                                                                                                 Octubre 2026
+
+  Información general
+                                                                            N° de Cuenta:                                9876543210
+      EMPRESA SINTETICA SRL                                                 Estado:                                           ACTIVA
+  Cuenta regulatoria: DO00BANS00000000009876543210                          Moneda:                                              DOP
+  Tipo de Cuenta: Cuenta Corriente Sin Interes                              Fecha al corte:                             31/OCT/2026
+  Fecha de apertura: 29/SEP/2026
+
+   Resumen de tu cuenta
+                                                     RD$                                                                              RD$
+Balance mes anterior:                                0.00            Débitos del mes:                                                 0.00
+Balance al corte:                                    0.00            Créditos del mes:                                                0.00
+Impuestos del mes:                                   0.00            Intereses acumulados al corte:                                   0.00
+Ley 288-04 Articulo 12
+
+  Banesco Banco Múltiple, S.A. / RNC: 0-00-000000 / Santo Domingo, Rep. Dom.
+                                                        www.banesco.com.do
